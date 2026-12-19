@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рома и Кирилл Крутые — 2026</title>
+<style>
+  :root{
+    --pink:#ff2e88;
+    --violet:#8a2eff;
+    --cyan:#00e5ff;
+    --yellow:#ffd93d;
+    --lime:#3dff8a;
+    --bg:#0a0418;
+    --text:#fff0fb;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  .blob{
+    position:fixed;border-radius:50%;filter:blur(110px);
+    opacity:.55;pointer-events:none;z-index:0;
+    animation:blobFloat 16s ease-in-out infinite;
+  }
+  .blob.p{width:520px;height:520px;background:var(--pink);top:-160px;left:-120px;}
+  .blob.v{width:480px;height:480px;background:var(--violet);bottom:-160px;right:-120px;animation-delay:-5s;}
+  .blob.c{width:400px;height:400px;background:var(--cyan);top:40%;left:50%;animation-delay:-9s;opacity:.35;}
+  @keyframes blobFloat{
+    0%,100%{transform:translate(0,0) scale(1);}
+    33%{transform:translate(50px,-40px) scale(1.15);}
+    66%{transform:translate(-40px,30px) scale(.9);}
+  }
+
+  .spark{
+    position:fixed;width:6px;height:6px;border-radius:50%;
+    background:var(--yellow);box-shadow:0 0 12px var(--yellow);
+    pointer-events:none;z-index:0;opacity:.8;
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(110vh) scale(0);opacity:0;}
+    10%{opacity:1;}
+    90%{opacity:1;}
+    100%{transform:translateY(-10vh) scale(1.4);opacity:0;}
+  }
+
+  .wrap{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:0 24px 80px;}
+
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:28px 0;animation:fadeDown .9s ease both;
+  }
+  .logo{
+    font-size:24px;font-weight:900;letter-spacing:1px;
+    background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan),var(--violet));
+    background-size:300% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shimmer 5s linear infinite;
+  }
+  @keyframes shimmer{to{background-position:300% center;}}
+  .year{
+    font-size:14px;font-weight:700;color:var(--bg);
+    background:linear-gradient(90deg,var(--yellow),var(--lime));
+    padding:7px 16px;border-radius:30px;
+    box-shadow:0 0 22px rgba(255,217,61,.7);
+    animation:pulseYear 2.2s ease-in-out infinite;
+  }
+  @keyframes pulseYear{
+    0%,100%{box-shadow:0 0 22px rgba(255,217,61,.7);}
+    50%{box-shadow:0 0 38px rgba(255,217,61,1);}
+  }
+
+  .hero{
+    text-align:center;padding:70px 0 40px;
+    animation:fadeUp 1s ease .1s both;
+  }
+  .hero h1{
+    font-size:clamp(38px,8vw,86px);line-height:1.05;font-weight:900;
+    background:linear-gradient(120deg,var(--pink) 5%,var(--yellow) 35%,var(--cyan) 65%,var(--violet) 95%);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shimmer 6s linear infinite;
+    filter:drop-shadow(0 0 30px rgba(255,46,136,.35));
+  }
+  .hero p{
+    margin-top:20px;color:#d8c8f0;font-size:18px;max-width:640px;margin-inline:auto;
+    line-height:1.6;
+  }
+  .created{
+    display:inline-block;margin-bottom:22px;padding:8px 20px;border-radius:30px;
+    background:rgba(255,217,61,.12);border:1px solid var(--yellow);
+    color:var(--yellow);font-size:13px;letter-spacing:1px;font-weight:700;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(255,217,61,.5);}
+    50%{box-shadow:0 0 0 14px rgba(255,217,61,0);}
+  }
+
+  .cards{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:28px;margin:70px 0 40px;
+  }
+  .card{
+    position:relative;border-radius:26px;padding:40px 30px;
+    text-align:center;overflow:hidden;
+    background:linear-gradient(160deg,rgba(30,8,60,.95),rgba(12,4,28,.95));
+    border:2px solid transparent;
+    background-clip:padding-box;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s;
+    animation:fadeUp .9s ease both;
+  }
+  .card:nth-child(1){animation-delay:.15s;}
+  .card:nth-child(2){animation-delay:.35s;}
+  .card::before{
+    content:"";position:absolute;inset:-2px;border-radius:28px;z-index:-1;
+    background:conic-gradient(from 0deg,var(--pink),var(--yellow),var(--cyan),var(--violet),var(--pink));
+    animation:spin 5s linear infinite;
+    opacity:.85;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;border-radius:24px;
+    background:linear-gradient(160deg,rgba(30,8,60,.96),rgba(12,4,28,.96));
+    z-index:-1;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .card:hover{
+    transform:translateY(-14px) scale(1.04);
+    box-shadow:0 30px 70px rgba(255,46,136,.35),0 0 40px rgba(138,46,255,.35);
+  }
+  .card .avatar{
+    font-size:56px;margin-bottom:14px;
+    display:inline-block;
+    animation:bounce 2.6s ease-in-out infinite;
+  }
+  @keyframes bounce{
+    0%,100%{transform:translateY(0) rotate(-4deg);}
+    50%{transform:translateY(-12px) rotate(4deg);}
+  }
+  .card h3{
+    font-size:24px;font-weight:900;letter-spacing:.5px;margin-bottom:6px;
+  }
+  .card.roma h3{
+    background:linear-gradient(90deg,var(--pink),var(--yellow));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .card.kirill h3{
+    background:linear-gradient(90deg,var(--cyan),var(--lime));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .card .desc{color:#cbb8e8;font-size:15px;margin-bottom:26px;line-height:1.5;}
+  .price{
+    font-size:42px;font-weight:900;margin-bottom:22px;
+    background:linear-gradient(90deg,var(--yellow),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .price small{font-size:18px;-webkit-text-fill-color:#fff0fb;color:#fff0fb;}
+
+  .buy{
+    width:100%;padding:16px;border:none;border-radius:14px;cursor:pointer;
+    font-size:16px;font-weight:900;letter-spacing:1px;color:#12041f;
+    transition:filter .3s, transform .3s, box-shadow .3s;
+    text-decoration:none;display:block;
+  }
+  .card.roma .buy{
+    background:linear-gradient(90deg,var(--pink),var(--yellow));
+    box-shadow:0 0 26px rgba(255,46,136,.55);
+  }
+  .card.kirill .buy{
+    background:linear-gradient(90deg,var(--cyan),var(--lime));
+    box-shadow:0 0 26px rgba(0,229,255,.55);
+  }
+  .buy:hover{filter:brightness(1.15);transform:scale(1.05);}
+  .card.roma .buy:hover{box-shadow:0 0 44px rgba(255,46,136,.9);}
+  .card.kirill .buy:hover{box-shadow:0 0 44px rgba(0,229,255,.9);}
+  .buy:active{transform:scale(.96);}
+
+  footer{
+    text-align:center;margin-top:80px;padding-top:30px;
+    border-top:1px solid rgba(138,46,255,.35);
+    color:#b9a6d6;font-size:14px;
+  }
+  footer b{
+    background:linear-gradient(90deg,var(--pink),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(34px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-34px);}to{opacity:1;transform:translateY(0);}}
+
+  @media(max-width:600px){
+    .hero h1{font-size:42px;}
+    .price{font-size:34px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="blob p"></div>
+<div class="blob v"></div>
+<div class="blob c"></div>
+
+<div class="wrap">
+  <header>
+    <div class="logo">РОМА &amp; КИРИЛЛ · КРУТЫЕ</div>
+    <div class="year">Создано в 2026</div>
+  </header>
+
+  <section class="hero">
+    <div class="created">🔥 ОФИЦИАЛЬНЫЙ САЙТ · 2026 🔥</div>
+    <h1>Рома и Кирилл<br>Крутые</h1>
+    <p>Самые крутые ребята 2026 года. Купи респект от Ромы или от Кирилла — и стань частью легенды.</p>
+  </section>
+
+  <section class="cards">
+    <div class="card roma">
+      <div class="avatar">😎</div>
+      <h3>Респект от Ромы</h3>
+      <div class="desc">Личный респект от Ромы. Мощно, ярко, по-настоящему круто.</div>
+      <div class="price">10 000 <small>₽</small></div>
+      <a class="buy" href="pay.html?who=Рома">Купить респект</a>
+    </div>
+
+    <div class="card kirill">
+      <div class="avatar">🤩</div>
+      <h3>Респект от Кирилла</h3>
+      <div class="desc">Личный респект от Кирилла. Стильно, дерзко и максимально круто.</div>
+      <div class="price">10 000 <small>₽</small></div>
+      <a class="buy" href="pay.html?who=Кирилл">Купить респект</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <b>Рома и Кирилл Крутые</b> · Сайт создан в 2026 году</p>
+  </footer>
+</div>
+
+<script>
+  // Летящие искры
+  const colors = ['#ff2e88','#ffd93d','#00e5ff','#8a2eff','#3dff8a'];
+  setInterval(() => {
+    const s = document.createElement('div');
+    s.className = 'spark';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.background = colors[Math.floor(Math.random()*colors.length)];
+    s.style.boxShadow = `0 0 12px ${s.style.background}`;
+    s.style.animationDuration = (4 + Math.random()*4) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 9000);
+  }, 350);
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оформление заказа — Рома и Кирилл Крутые</title>
+<style>
+  :root{
+    --pink:#ff2e88;
+    --violet:#8a2eff;
+    --cyan:#00e5ff;
+    --yellow:#ffd93d;
+    --lime:#3dff8a;
+    --bg:#0a0418;
+    --text:#fff0fb;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Segoe UI',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+  }
+
+  .blob{
+    position:fixed;border-radius:50%;filter:blur(110px);
+    opacity:.55;pointer-events:none;z-index:0;
+    animation:blobFloat 16s ease-in-out infinite;
+  }
+  .blob.p{width:480px;height:480px;background:var(--pink);top:-160px;left:-120px;}
+  .blob.v{width:460px;height:460px;background:var(--violet);bottom:-160px;right:-120px;animation-delay:-5s;}
+  .blob.c{width:380px;height:380px;background:var(--cyan);top:40%;left:50%;animation-delay:-9s;opacity:.3;}
+  @keyframes blobFloat{
+    0%,100%{transform:translate(0,0) scale(1);}
+    33%{transform:translate(50px,-40px) scale(1.15);}
+    66%{transform:translate(-40px,30px) scale(.9);}
+  }
+
+  .card{
+    position:relative;z-index:2;
+    width:100%;max-width:480px;
+    border-radius:26px;padding:40px 34px;
+    background:linear-gradient(160deg,rgba(30,8,60,.96),rgba(12,4,28,.96));
+    animation:fadeUp .9s ease both;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:-2px;border-radius:28px;z-index:-1;
+    background:conic-gradient(from 0deg,var(--pink),var(--yellow),var(--cyan),var(--violet),var(--pink));
+    animation:spin 5s linear infinite;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;border-radius:24px;
+    background:linear-gradient(160deg,rgba(30,8,60,.97),rgba(12,4,28,.97));
+    z-index:-1;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(34px);}to{opacity:1;transform:translateY(0);}}
+
+  .back{
+    display:inline-block;margin-bottom:18px;color:#cbb8e8;text-decoration:none;
+    font-size:14px;transition:color .3s,text-shadow .3s;
+  }
+  .back:hover{color:var(--cyan);text-shadow:0 0 12px var(--cyan);}
+
+  h1{
+    font-size:28px;font-weight:900;margin-bottom:6px;
+    background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan));
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shimmer 5s linear infinite;
+  }
+  @keyframes shimmer{to{background-position:200% center;}}
+  .subtitle{color:#cbb8e8;font-size:15px;margin-bottom:26px;}
+
+  .order-box{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 20px;border-radius:14px;margin-bottom:26px;
+    background:rgba(255,46,136,.1);border:1px solid rgba(255,46,136,.4);
+  }
+  .order-box .who{font-weight:800;font-size:17px;}
+  .order-box .sum{
+    font-weight:900;font-size:20px;
+    background:linear-gradient(90deg,var(--yellow),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  label{
+    display:block;font-size:13px;color:#cbb8e8;margin-bottom:7px;
+    letter-spacing:.5px;text-transform:uppercase;
+  }
+  .field{margin-bottom:18px;}
+  input{
+    width:100%;padding:15px 18px;border-radius:12px;border:1px solid rgba(138,46,255,.5);
+    background:rgba(10,4,30,.8);color:var(--text);font-size:16px;
+    transition:border-color .3s, box-shadow .3s, background .3s;
+    outline:none;
+  }
+  input::placeholder{color:#7a6a9a;}
+  input:focus{
+    border-color:var(--cyan);
+    box-shadow:0 0 0 4px rgba(0,229,255,.18),0 0 22px rgba(0,229,255,.35);
+    background:rgba(10,4,30,.95);
+  }
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+  .pay-btn{
+    width:100%;padding:17px;border:none;border-radius:14px;cursor:pointer;
+    font-size:17px;font-weight:900;letter-spacing:1px;color:#12041f;
+    background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan));
+    background-size:200% auto;
+    box-shadow:0 0 30px rgba(255,46,136,.55);
+    transition:filter .3s, transform .3s, box-shadow .3s, background-position .6s;
+    margin-top:8px;
+  }
+  .pay-btn:hover{
+    filter:brightness(1.12);transform:scale(1.03);
+    background-position:100% center;
+    box-shadow:0 0 48px rgba(255,46,136,.9);
+  }
+  .pay-btn:active{transform:scale(.97);}
+  .pay-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+
+  .secure{
+    text-align:center;margin-top:16px;font-size:12px;color:#9a88b8;
+  }
+
+  /* Успех */
+  .success{
+    display:none;text-align:center;padding:10px 0;
+  }
+  .success .check{
+    font-size:64px;margin-bottom:14px;
+    display:inline-block;animation:bounce 1.6s ease-in-out infinite;
+  }
+  @keyframes bounce{
+    0%,100%{transform:translateY(0) scale(1);}
+    50%{transform:translateY(-14px) scale(1.1);}
+  }
+  .success h2{
+    font-size:26px;font-weight:900;margin-bottom:10px;
+    background:linear-gradient(90deg,var(--lime),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .success p{color:#cbb8e8;font-size:15px;line-height:1.6;margin-bottom:22px;}
+  .success a{
+    display:inline-block;padding:13px 26px;border-radius:12px;text-decoration:none;
+    font-weight:800;color:#12041f;
+    background:linear-gradient(90deg,var(--cyan),var(--lime));
+    box-shadow:0 0 26px rgba(0,229,255,.55);
+    transition:transform .3s, box-shadow .3s;
+  }
+  .success a:hover{transform:scale(1.05);box-shadow:0 0 40px rgba(0,229,255,.9);}
+
+  @media(max-width:520px){
+    .card{padding:32px 24px;}
+    .row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="blob p"></div>
+<div class="blob v"></div>
+<div class="blob c"></div>
+
+<div class="card">
+  <a class="back" href="index.html">← Назад на главную</a>
+
+  <div id="formView">
+    <h1>Оформление заказа</h1>
+    <p class="subtitle">Введите данные карты, чтобы получить респект</p>
+
+    <div class="order-box">
+      <span class="who" id="whoText">Респект от Ромы</span>
+      <span class="sum">10 000 ₽</span>
+    </div>
+
+    <form id="payForm" novalidate>
+      <div class="field">
+        <label>Номер карты</label>
+        <input type="text" id="cardNumber" inputmode="numeric" placeholder="0000 0000 0000 0000" maxlength="19" required>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Срок действия</label>
+          <input type="text" id="expiry" inputmode="numeric" placeholder="ММ/ГГ" maxlength="5" required>
+        </div>
+        <div class="field">
+          <label>CVV</label>
+          <input type="password" id="cvv" inputmode="numeric" placeholder="•••" maxlength="3" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Имя владельца</label>
+        <input type="text" id="holder" placeholder="ROMAN KIRILLOV" required>
+      </div>
+
+      <button class="pay-btn" type="submit" id="payBtn">Оплатить 10 000 ₽</button>
+      <p class="secure">🔒 Данные защищены</p>
+    </form>
+  </div>
+
+  <div class="success" id="successView">
+    <div class="check">✅</div>
+    <h2>Оплата прошла успешно!</h2>
+    <p id="successText">Респект от Ромы оформлен. Спасибо за покупку!</p>
+    <a href="index.html">Вернуться на главную</a>
+  </div>
+</div>
+
+<script>
+  // Кто покупает — берём из URL
+  const params = new URLSearchParams(location.search);
+  const who = params.get('who') || 'Рома';
+  document.getElementById('whoText').textContent = `Респект от ${who}`;
+  document.getElementById('successText').textContent = `Респект от ${who} оформлен. Спасибо за покупку!`;
+
+  // Форматирование номера карты
+  const cardNumber = document.getElementById('cardNumber');
+  cardNumber.addEventListener('input', () => {
+    let v = cardNumber.value.replace(/\D/g,'').slice(0,16);
+    cardNumber.value = v.replace(/(\d{4})(?=\d)/g,'$1 ');
+  });
+
+  // Форматирование срока ММ/ГГ
+  const expiry = document.getElementById('expiry');
+  expiry.addEventListener('input', () => {
+    let v = expiry.value.replace(/\D/g,'').slice(0,4);
+    if(v.length > 2) v = v.slice(0,2) + '/' + v.slice(2);
+    expiry.value = v;
+  });
+
+  // CVV — только цифры
+  const cvv = document.getElementById('cvv');
+  cvv.addEventListener('input', () => {
+    cvv.value = cvv.value.replace(/\D/g,'').slice(0,3);
+  });
+
+  // Отправка формы
+  const form = document.getElementById('payForm');
+  const payBtn = document.getElementById('payBtn');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const num = cardNumber.value.replace(/\s/g,'');
+    const exp = expiry.value;
+    const cv = cvv.value;
+    const holder = document.getElementById('holder').value.trim();
+
+    if(num.length !== 16){ alert('Введите 16 цифр номера карты'); cardNumber.focus(); return; }
+    if(!/^\d{2}\/\d{2}$/.test(exp)){ alert('Введите срок действия в формате ММ/ГГ'); expiry.focus(); return; }
+    if(cv.length !== 3){ alert('Введите 3 цифры CVV'); cvv.focus(); return; }
+    if(holder.length < 3){ alert('Введите имя владельца'); document.getElementById('holder').focus(); return; }
+
+    // Имитация оплаты
+    payBtn.disabled = true;
+    payBtn.textContent = 'Обработка платежа...';
+
+    setTimeout(() => {
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('successView').style.display = 'block';
+    }, 1400);
+  });
+</script>
+
+</body>
+</html>
